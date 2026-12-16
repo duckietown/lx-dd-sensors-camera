@@ -26,7 +26,7 @@ After completing this LX, learners will be able to:
 
 ## Run this LX
 
-Follow the [LX General Instructions](https://docs.duckietown.com/ente/opmanual-dd24/50-learning-experiences/lx-general-procedure.html) to open this LX in a prepared environment. Work through the notebooks in order: each one uses what the one before it measured.
+Follow the [LX General Instructions](https://docs.duckietown.com/ente/opmanual-dd24/50-learning-experiences/lx-general-procedure.html) to open this LX in a prepared environment, and the manual's [Camera LX page](https://docs.duckietown.com/ente/opmanual-dd24/50-learning-experiences/supported-lxs/sensors-camera.html) for the steps specific to this LX. Work through the notebooks in order: each one uses what the one before it measured.
 
 ## Notebooks
 
