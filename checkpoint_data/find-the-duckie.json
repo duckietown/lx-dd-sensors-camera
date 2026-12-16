@@ -1,0 +1,41 @@
+{
+  "checkpoints": [
+    {
+      "id": "duckie-beak-pixel",
+      "question": "The cross is put on the duckie's beak instead of where the duckie touches the floor. Does the computed position come out too near or too far, and why?",
+      "model_answer": "Too far. The calibration maps every pixel to the point of the floor on the same ray, so the beak, which is above the floor, maps to a point of the floor behind the duckie.",
+      "evidence": [
+        {
+          "label": "Step 1. See the duckie",
+          "anchor": "#step-1-see-the-duckie"
+        }
+      ]
+    },
+    {
+      "id": "duckie-image-size",
+      "question": "The image was taken at 240 by 320 pixels, but the calibration files describe the camera at 480 by 640. What goes wrong if the notebook is run on them as they are?",
+      "model_answer": "The camera matrix counts its focal lengths and principal point in pixels of a 480 by 640 image. A pixel of the smaller image names a different direction, so the computed position is wrong. Use the original image, or adjust the intrinsic matrix for the known resize.",
+      "evidence": [
+        {
+          "label": "Step 2. Verifying the image",
+          "anchor": "#step-2-verifying-the-image"
+        }
+      ]
+    },
+    {
+      "id": "duckie-other-calibration",
+      "question": "An image from a second Duckiedrone is run through this notebook with the calibration files of the first. Why can the answer be wrong even if both are the same model?",
+      "model_answer": "Each camera has its own camera matrix and distortion coefficients, and each mount puts the camera at a slightly different height and angle. The pixel then turns into the wrong direction and the wrong point of the floor. The second Duckiedrone's own calibration files are needed.",
+      "evidence": [
+        {
+          "label": "Step 3. From the pixel to a direction",
+          "anchor": "#step-3-from-the-pixel-to-a-direction"
+        },
+        {
+          "label": "Step 4. From the direction to the floor",
+          "anchor": "#step-4-from-the-direction-to-the-floor"
+        }
+      ]
+    }
+  ]
+}

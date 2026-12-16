@@ -1,0 +1,52 @@
+{
+  "checkpoints": [
+    {
+      "id": "extrinsic-own-calibration",
+      "question": "Two Duckiedrones of the same model come off the same assembly line. Can one use the extrinsic calibration of the other?",
+      "model_answer": "Measure each camera on its own mount. A small difference in camera position or orientation changes where a ray meets the floor, even when the two Duckiedrones use the same camera model.",
+      "evidence": [
+        {
+          "label": "Where the camera is",
+          "anchor": "#where-the-camera-is"
+        }
+      ]
+    },
+    {
+      "id": "extrinsic-duckie-head",
+      "question": "The camera sees the head of a standing duckie at a pixel. What does the homography of the extrinsic calibration return for that pixel?",
+      "model_answer": "For a downward ray, the map returns its intersection with the floor, which can lie behind the duckie. A ray through its floor contact gives the duckie's floor position. A horizontal or upward ray from this camera has no forward floor intersection.",
+      "evidence": [
+        {
+          "label": "From a pixel to the floor",
+          "anchor": "#from-a-pixel-to-the-floor"
+        }
+      ]
+    },
+    {
+      "id": "extrinsic-in-flight",
+      "question": "The Duckiedrone rises vertically to 1 m while keeping the same attitude. Which calibration relationship changes?",
+      "model_answer": "The camera's pose relative to its rigid mount stays fixed. Its height above the floor increases, so the standing homography gives the wrong floor positions even though the tilt stays the same.",
+      "evidence": [
+        {
+          "label": "From a pixel to the floor",
+          "anchor": "#from-a-pixel-to-the-floor"
+        }
+      ]
+    },
+    {
+      "id": "extrinsic-misplaced",
+      "question": "The checkerboard looks square in the top view after the Duckiedrone was placed off its marks. How could that happen, and how could the error be detected?",
+      "model_answer": "The fit assigned the expected floor coordinates to the observed corners, so the same board can align with its grid even when the vehicle origin was misplaced. Check the placement marks and compare a separate floor mark with its position measured from the vehicle origin.",
+      "evidence": [
+        {
+          "label": "Activity 1: calibrate the extrinsics",
+          "anchor": "#activity-1-calibrate-the-extrinsics"
+        },
+        {
+          "label": "Activity 3: look at the floor from above",
+          "anchor": "#activity-3-look-at-the-floor-from-above"
+        }
+      ]
+    }
+  ]
+}

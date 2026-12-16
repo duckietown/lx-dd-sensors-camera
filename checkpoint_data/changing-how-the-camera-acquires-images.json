@@ -1,0 +1,52 @@
+{
+  "checkpoints": [
+    {
+      "id": "camera-config-restart",
+      "question": "After saving a new camera setting on a physical Duckiedrone, which two containers should be restarted, in what order, and from which terminal?",
+      "model_answer": "From the Duckiedrone host, restart driver-camera first so it reads the saved configuration. Then restart ros2-camera so the bridge reconnects to the driver. To verify a resolution change, open a fresh shell in the bridge and read width and height from camera_info.",
+      "evidence": [
+        {
+          "label": "The camera drivers",
+          "anchor": "#the-camera-drivers"
+        }
+      ]
+    },
+    {
+      "id": "camera-normal-mode-cost",
+      "question": "In the dimmer recorded scene, switching from sports to normal increased the exposure from 33 ms to 67 ms. What would happen to the image of an edge moving at 300 pixels per second?",
+      "model_answer": "The edge would travel about 10 pixels during the first exposure and 20 pixels during the second. The longer exposure collects light for about twice as long, and the moving edge leaves a streak about twice as long.",
+      "evidence": [
+        {
+          "label": "Exposure window",
+          "anchor": "#exposure-window"
+        },
+        {
+          "label": "Exposure on the Duckiedrone",
+          "anchor": "#exposure-on-the-duckiedrone"
+        }
+      ]
+    },
+    {
+      "id": "camera-smaller-resolution-view",
+      "question": "On the tested Duckiedrone, what happened to the field of view, the decoded RGB size, and the JPEG payload when the published image changed from 480 by 640 to 240 by 320?",
+      "model_answer": "Both sizes used the same sensor mode, so the same scene remained visible with less fine detail. Halving both dimensions left exactly one quarter as many decoded RGB bytes. The JPEG payload also became smaller, by a factor that depends on the scene and the encoding.",
+      "evidence": [
+        {
+          "label": "Resolution",
+          "anchor": "#resolution"
+        }
+      ]
+    },
+    {
+      "id": "camera-framerate-exposure-cap",
+      "question": "A camera maintains 60 captures per second in a dim room. Could it use a 67 ms exposure for each image at that rate?",
+      "model_answer": "No. At 60 captures per second, each frame period is about 16.7 ms. A 67 ms exposure would take about four frame periods, so the camera would have to reduce its capture rate to use it.",
+      "evidence": [
+        {
+          "label": "Frame rate",
+          "anchor": "#frame-rate"
+        }
+      ]
+    }
+  ]
+}

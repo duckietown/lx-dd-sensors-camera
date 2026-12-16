@@ -1,0 +1,52 @@
+{
+  "checkpoints": [
+    {
+      "id": "intrinsic-center-versus-edge",
+      "question": "Why does the lens of the Duckiedrone barely move a point near the center of the image, but move a point near the edge by several pixels?",
+      "model_answer": "The lens puts a point at a distance of about the angle theta from the principal point, while a pinhole puts it at tan(theta). For small angles the two are almost equal, and the difference grows with the angle: a tenth of a pixel at x = 0.1, about 12 pixels at x = 0.5.",
+      "evidence": [
+        {
+          "label": "Lens distortion",
+          "anchor": "#lens-distortion"
+        }
+      ]
+    },
+    {
+      "id": "intrinsic-face-on-board",
+      "question": "During a calibration the board is held facing the camera in every image, never tilted. Which value is then poorly determined, and why?",
+      "model_answer": "With only face-on views, the image width of the board constrains the ratio of focal length to distance. Tilting the board about different axes makes the corners span different depths in each image and helps distinguish the focal length from the board pose.",
+      "evidence": [
+        {
+          "label": "How a calibration is measured",
+          "anchor": "#how-a-calibration-is-measured"
+        }
+      ]
+    },
+    {
+      "id": "intrinsic-unequal-focal-lengths",
+      "question": "A calibration of a Duckiedrone reports f_x = 313 px and f_y = 420 px. Should it be kept?",
+      "model_answer": "Investigate before using it. A difference of this size is unexpected for the Duckiedrone's square pixels at the native aspect ratio. Check the calibration dimensions against the image and look for unequal horizontal and vertical resizing. If the geometry matches, repeat the fit with varied board poses and check straight features across the image.",
+      "evidence": [
+        {
+          "label": "Activity 2: read the calibration",
+          "anchor": "#activity-2-read-the-calibration"
+        }
+      ]
+    },
+    {
+      "id": "intrinsic-corners-not-covered",
+      "question": "An undistorted image still shows curved lines near the corners. What should be checked before repeating the calibration?",
+      "model_answer": "Poor coverage near the image edges is one possible cause. First check that the image and calibration come from the same camera with matching focus, image geometry and distortion model. If they match, inspect the calibration views and repeat with the tilted board near all four corners. Check a fresh image afterwards.",
+      "evidence": [
+        {
+          "label": "Activity 1: calibrate the camera",
+          "anchor": "#activity-1-calibrate-the-camera"
+        },
+        {
+          "label": "Activity 3: undistort an image",
+          "anchor": "#activity-3-undistort-an-image"
+        }
+      ]
+    }
+  ]
+}

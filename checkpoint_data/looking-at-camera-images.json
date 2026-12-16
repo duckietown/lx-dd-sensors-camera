@@ -1,0 +1,37 @@
+{
+  "checkpoints": [
+    {
+      "id": "camera-pixel-color",
+      "question": "A pixel of a Duckiedrone image holds (250, 240, 20). Roughly what color is it, and how can that be read from the numbers alone?",
+      "model_answer": "Bright yellow. The red and green values are both close to 255 and blue is close to 0; a screen mixes strong red and strong green light into yellow.",
+      "evidence": [
+        {
+          "label": "What is an image?",
+          "anchor": "#what-is-an-image"
+        }
+      ]
+    },
+    {
+      "id": "camera-image-orientation",
+      "question": "Why are the images the Duckiedrone publishes taller than they are wide, when most cameras produce wide images?",
+      "model_answer": "The camera is mounted on its side. The camera driver turns each image a quarter turn before publishing it, so the published images are upright and 480 pixels wide by 640 tall.",
+      "evidence": [
+        {
+          "label": "What is an image?",
+          "anchor": "#what-is-an-image"
+        }
+      ]
+    },
+    {
+      "id": "camera-message-length",
+      "question": "Two consecutive image messages from the same Duckiedrone have a data field of different lengths. Does that mean the image size changed?",
+      "model_answer": "No. The data field holds a JPEG, and how much JPEG can compress an image depends on what the image shows. Byte count alone does not establish resolution. Compare the decoded dimensions.",
+      "evidence": [
+        {
+          "label": "Step 3. The numbers a program receives",
+          "anchor": "#step-3-the-numbers-a-program-receives"
+        }
+      ]
+    }
+  ]
+}
